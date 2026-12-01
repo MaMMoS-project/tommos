@@ -22,6 +22,7 @@ __pycache__/
 *.trace.json.gz
 benchmarking/*_bench.txt
 benchmarking/BENCHMARK_REPORT.md
+examples/evaluate_materials/base_structures/
 
 # IDEs
 .vscode/
