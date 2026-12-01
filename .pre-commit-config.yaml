@@ -8,6 +8,7 @@ repos:
   - id: check-added-large-files
     args: ['--maxkb=1000', '--enforce-all']
   - id: check-yaml
+  - id: check-json
 
 - repo: https://github.com/astral-sh/ruff-pre-commit
   rev: v0.17.6
