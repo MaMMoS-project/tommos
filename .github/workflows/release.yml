@@ -1,0 +1,85 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+jobs:
+  check-version:
+    name: Check tag matches package version
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v7
+      with:
+        persist-credentials: false
+    - name: Compare tag with pyproject.toml
+      env:
+        TAG: ${{ github.ref_name }}
+      run: |
+        python3 - <<'EOF'
+        import os
+        import sys
+        import tomllib
+
+        tag = os.environ["TAG"]
+        with open("pyproject.toml", "rb") as f:
+            version = tomllib.load(f)["project"]["version"]
+        if tag != version:
+            sys.exit(f"Tag {tag} does not match pyproject.toml version {version}")
+        EOF
+
+  build:
+    needs: check-version
+    uses: ./.github/workflows/wheels.yml
+
+  test:
+    needs: check-version
+    uses: ./.github/workflows/test.yml
+
+  publish-pypi:
+    name: Publish to PyPI
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/tommos/${{ github.ref_name }}/
+    permissions:
+      id-token: write
+    steps:
+    - name: Download distributions
+      uses: actions/download-artifact@v8
+      with:
+        pattern: tommos-*
+        merge-multiple: true
+        path: dist
+    - name: Publish
+      uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    name: Create GitHub release
+    needs: publish-pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - name: Download distributions
+      uses: actions/download-artifact@v8
+      with:
+        pattern: tommos-*
+        merge-multiple: true
+        path: dist
+    - name: Create release
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ github.ref_name }}
+      run: >-
+        gh release create "$TAG" dist/*
+        --repo "$GITHUB_REPOSITORY"
+        --title "$TAG"
+        --generate-notes
+        --verify-tag
