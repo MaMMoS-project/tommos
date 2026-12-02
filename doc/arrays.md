@@ -1,4 +1,4 @@
-# Arrays and Memory Placement in Matrix-Free MuMag
+# Arrays and Memory Placement in tommos
 
 This document summarizes the primary arrays used during the multi-GPU minimization loops, mapping out their lifecycle, creation, and physical memory residency in the refactored dynamic `sparse_ops` architecture.
 

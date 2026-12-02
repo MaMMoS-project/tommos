@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the step-by-step MaMMoS sensor-loop example workflow."""
 
-# NOTE: This script must be run from the main 'mammos-mumag-matrixfree' folder!
+# NOTE: This script must be run from the main 'tommos' folder!
 # Example:
 #   $ python examples/sensor_loop/sensor_loop_step_by_step.py
 # Running from any other directory may result in missing file errors.

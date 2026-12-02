@@ -1,6 +1,6 @@
 # sphereR20nm
 
-Minimal `mumag_matrixfree2` example for a spherical Fe particle with diameter `40 nm` (`R = 20 nm`).
+Minimal `tommos` example for a spherical Fe particle with diameter `40 nm` (`R = 20 nm`).
 
 ## Files
 - `sphereR20nm.krn`: intrinsic material parameters

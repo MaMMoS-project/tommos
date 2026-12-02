@@ -76,7 +76,7 @@ def main():
                     color='#FF5733',
                     linestyle='-',
                     linewidth=2,
-                    label='MuMag MatrixFree',
+                    label='tommos',
                     alpha=0.9,
                     zorder=3,
                 )
