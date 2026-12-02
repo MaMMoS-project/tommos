@@ -68,4 +68,10 @@ for REQUIRED_COMPONENT in '$ORIGIN/../../tommos.libs' '$ORIGIN/../../../..'; do
     fi
 done
 
+NEEDED="$(patchelf --print-needed "$NATIVE_EXTENSION")"
+if ! grep -q '^libgomp-' <<<"$NEEDED"; then
+    echo "native library does not link the bundled libgomp: $NEEDED" >&2
+    exit 1
+fi
+
 python -m wheel pack --dest-dir "$DEST_DIR" "$UNPACKED_ROOT"

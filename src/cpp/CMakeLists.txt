@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(mumag_matrixfree_cpp CXX)
+project(tommos_cpp CXX)
 
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Linux" OR
    NOT CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$")

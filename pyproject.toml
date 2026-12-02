@@ -11,8 +11,14 @@ version = "0.1.0"
 description = "High-performance finite-element micromagnetic simulations on CPUs and GPUs using JAX and C++."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
-  { name = "MaMMoS-project" },
+  { name = "Thomas Schrefl" },
+  { name = "Martin Lang" },
+  { name = "Andrea Petrocchi" },
+  { name = "Michael Adams" },
+  { name = "Hans Fangohr" },
 ]
 dependencies = [
   "jax",

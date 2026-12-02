@@ -1,6 +1,6 @@
 # Commits since Monday, July 13, 0:00
 
-Here is the list of all committed versions in the `mumag_matrixfree2` repository since Monday, July 13, 0:00, along with their commit data (Hash, Author, Date, and Message):
+Here is the list of all committed versions in the `tommos` repository since Monday, July 13, 0:00, along with their commit data (Hash, Author, Date, and Message):
 
 | Commit Hash | Author | Date | Message |
 |-------------|--------|------|---------|

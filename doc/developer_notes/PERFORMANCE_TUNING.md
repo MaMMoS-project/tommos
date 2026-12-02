@@ -1,7 +1,7 @@
 # Technical Report: Performance Optimization of Micromagnetic FEM Solvers
 
 **Target:** Publication / Team Knowledge Base  
-**Project:** Mammos-MatrixFree2  
+**Project:** tommos  
 **Date:** March 11, 2026  
 
 ## Executive Summary
@@ -65,4 +65,4 @@ The Python solver was switched to the `amgcl` (Algebraic Multigrid) precondition
 3.  **The "Vector Penalty":** 3D vector fields ($N \times 3$) carry higher atomic contention than scalar fields. However, by optimizing the compute-to-memory ratio, JAX can effectively hide this latency.
 
 ---
-*Report generated for the Mammos-MatrixFree project.*
+*Report generated for the tommos project.*

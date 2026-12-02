@@ -68,7 +68,7 @@ The following table summarizes the precise sequence of calculations executed by 
 
 #### Example Invocations
 
-> **IMPORTANT:** All commands below must be run from the main `mammos-mumag-matrixfree` folder (not from within examples/sensor_loop). Example:
+> **IMPORTANT:** All commands below must be run from the main `tommos` folder (not from within examples/sensor_loop). Example:
 > 
 >     $ python examples/sensor_loop/sensor_loop_step_by_step.py
 > 
